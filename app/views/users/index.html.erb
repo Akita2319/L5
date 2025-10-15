@@ -1,0 +1,7 @@
+<h1>ツイート一覧</h1>
+
+<% @tweets.each do |tweet| %>
+  <p>
+    <strong><%= tweet.user.uid %>:</strong> <%= tweet.message %>
+  </p>
+<% end %>

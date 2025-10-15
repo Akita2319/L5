@@ -1,0 +1,11 @@
+<h1>ログイン</h1>
+
+<%= form_with url: top_login_path, method: :post do |f| %>
+  <%= f.label :uid %>
+  <%= f.text_field :uid %><br>
+
+  <%= f.label :password %>
+  <%= f.password_field :password %><br>
+
+  <%= f.submit "ログイン" %>
+<% end %>
