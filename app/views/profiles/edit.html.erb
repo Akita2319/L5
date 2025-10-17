@@ -1,0 +1,12 @@
+<h1>プロフィール編集</h1>
+
+<%= form_with model: @profile, local: true do |f| %>
+  <div>
+    <%= f.label :message, "自己紹介" %><br>
+    <%= f.text_field :message %>
+  </div>
+
+  <div>
+    <%= f.submit "更新" %>
+  </div>
+<% end %>

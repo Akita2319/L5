@@ -1,7 +1,11 @@
 <h1>ツイート一覧</h1>
 
 <% if session[:login_uid] %>
-  <%= form_with model: Tweet.new do |f| %>
+  <% current_user = User.find_by(uid: session[:login_uid]) %>
+  
+  <%= link_to "プロフィール編集", edit_profile_path(current_user.profile || current_user.build_profile) %>
+
+  <%= form_with model: Tweet.new, local: true do |f| %>
     <%= f.text_field :message %>
     <%= f.submit "投稿" %>
   <% end %>

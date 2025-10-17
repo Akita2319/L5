@@ -1,7 +1,16 @@
 <h1>ツイート一覧</h1>
 
 <% if session[:login_uid] %>
-  <p>ログイン中: <%= session[:login_uid] %> | <%= link_to 'ログアウト', logout_path %></p>
+  <% current_user = User.find_by(uid: session[:login_uid]) %>
+  <p>
+    ログイン中: <%= session[:login_uid] %> |
+    <%= link_to 'ログアウト', logout_path %> |
+    <% if current_user.profile.present? %>
+      <%= link_to 'プロフィール編集', edit_profile_path(current_user.profile) %>
+    <% else %>
+      <%= link_to 'プロフィール作成', new_profile_path %>
+    <% end %>
+  </p>
 
   <%= form_with model: Tweet.new, local: true do |f| %>
     <%= f.text_field :message, placeholder: "つぶやく" %>
